@@ -182,15 +182,17 @@ export class StoreCheckService {
     // Featured bundle rotation (global, but deduped per account so each account's notification is independent).
     if (settings.notifyBundle && stored?.bundles.length) {
       for (const bundle of stored.bundles) {
-        const key = `bundle:${bundle.bundleId ?? bundle.name ?? 'x'}:${bundle.endsAt ?? ''}`
-        if (webhook && !repos.notifications.wasSent(snap.accountId, key, '', 'bundle')) {
+        // stable identity: the bundle id (endsAt is now+remaining and drifts on every fetch)
+        const key = `bundle:${bundle.bundleId ?? bundle.items.map((i) => i.skinId).sort().join(',')}`
+        const owner = 'global' // the featured bundle is the same for everyone → notify once
+        if (webhook && !repos.notifications.wasSent(owner, key, '', 'bundle')) {
           const r = await this.trySend(webhook, buildBundlePayload(bundle, settings.timezone, label))
-          repos.notifications.record(snap.accountId, key, '', 'bundle', r.ok, r.attempts, r.error)
+          repos.notifications.record(owner, key, '', 'bundle', r.ok, r.attempts, r.error)
           if (r.ok) notified++
           else failed++
         }
-        if (!repos.notifications.wasSent(snap.accountId, key, '', 'desktop-bundle')) {
-          repos.notifications.record(snap.accountId, key, '', 'desktop-bundle', true, 0, null)
+        if (!repos.notifications.wasSent(owner, key, '', 'desktop-bundle')) {
+          repos.notifications.record(owner, key, '', 'desktop-bundle', true, 0, null)
           desktop.push({ kind: 'store', title: '🎁 新しいバンドルが登場', body: `${label ? `${label}: ` : ''}${bundle.name ?? 'バンドル'}${bundle.totalDiscounted != null ? `（${bundle.totalDiscounted.toLocaleString('ja-JP')} VP）` : ''}` })
         }
       }
@@ -199,7 +201,8 @@ export class StoreCheckService {
     // Night Market (per account, only during an event).
     if (settings.notifyNightMarket && stored?.nightMarket?.offers.length) {
       const nm = stored.nightMarket
-      const key = `nm:${nm.endsAt ?? periodKey}`
+      // stable identity: the set of offered items (endsAt drifts on every fetch)
+      const key = `nm:${nm.offers.map((o) => o.skinId ?? '?').sort().join(',')}`
       const hits = nm.offers.filter((o) => o.skinId && wishlistIds.has(o.skinId)).length
       if (webhook && !repos.notifications.wasSent(snap.accountId, key, '', 'nightmarket')) {
         const r = await this.trySend(webhook, buildNightMarketPayload(nm, settings.timezone, wishlistIds, label))

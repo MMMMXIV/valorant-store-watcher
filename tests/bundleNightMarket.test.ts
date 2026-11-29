@@ -105,6 +105,36 @@ describe('バンドルとナイトマーケット', () => {
     expect(nmDesk?.body).toContain('ウィッシュリスト 1個')
   })
 
+  it('regression: the same bundle checked every day (drifting end time) is notified only once', async () => {
+    const { core, discord, clock } = await createTestApp()
+    const skin = findSkin(core, 'RGX 11z Pro Vandal')
+    const daily = findSkin(core, 'Araxys Vandal')
+    const count = () => discord.calls.filter((c) => c.body.content?.includes('新しいバンドル')).length
+    for (let day = 0; day < 4; day++) {
+      // each daily check sees the same bundle with a smaller remaining time → endsAt differs slightly
+      const secs = 7 * 86400 - day * 86400 + 37 * day
+      clock.now = new Date(Date.parse('2026-11-22T00:06:00Z') + day * 86400_000 + day * 1234)
+      const snap = parseStoreImport(JSON.stringify(storefront({ daily: [daily.id], bundle: { id: 'bbbbbbbb-0000-0000-0000-0000000000b1', items: [skin.id], secs } })), clock.now)
+      // also as a second account the same day → still the same global bundle
+      await core.checkService.runCheck('import', { ...snap, accountId: 'acc-main' })
+      await core.checkService.runCheck('import', { ...snap, accountId: 'acc-sub' })
+    }
+    expect(count()).toBe(1)
+  })
+
+  it('regression: an ongoing night market is notified once even when checked again later', async () => {
+    const { core, discord, clock } = await createTestApp()
+    const a = findSkin(core, 'RGX 11z Pro Phantom')
+    const b = findSkin(core, 'Xenohunter Phantom')
+    const daily = findSkin(core, 'Araxys Vandal')
+    for (let day = 0; day < 3; day++) {
+      clock.now = new Date(Date.parse('2026-11-22T00:06:00Z') + day * 86400_000 + day * 777)
+      const snap = parseStoreImport(JSON.stringify(storefront({ daily: [daily.id], nm: { offers: [{ id: a.id, off: 30 }, { id: b.id, off: 20 }], secs: 5 * 86400 - day * 86400 } })), clock.now)
+      await core.checkService.runCheck('import', snap)
+    }
+    expect(discord.calls.filter((c) => c.body.content?.includes('ナイトマーケット')).length).toBe(1)
+  })
+
   it('no bundle/night market in the payload means no such notification', async () => {
     const { core, discord, clock } = await createTestApp()
     const snap = parseStoreImport(JSON.stringify(storefront({ daily: [findSkin(core, 'Araxys Vandal').id] })), clock.now)
