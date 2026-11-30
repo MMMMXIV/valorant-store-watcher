@@ -11,5 +11,5 @@
     "composite": true,
     "types": []
   },
-  "include": ["src/renderer/src/**/*", "src/core/types.ts", "src/core/settings.ts", "src/core/util/time.ts", "src/core/util/ids.ts", "src/core/crosshair/**/*"]
+  "include": ["src/renderer/src/**/*", "src/core/types.ts", "src/core/settings.ts", "src/core/util/time.ts", "src/core/util/ids.ts", "src/core/crosshair/**/*", "src/core/sensitivity/**/*"]
 }

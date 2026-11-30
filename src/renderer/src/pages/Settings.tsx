@@ -677,7 +677,7 @@ function WipeAllSection() {
           <Notice tone="red" title="本当に消去しますか？（取り消せません）">
             次のものがすべて消えます。
             <ul className="mt-1 list-disc pl-5">
-              <li>ウィッシュリスト・Tier表・ストア履歴・通知履歴</li>
+              <li>ウィッシュリスト・Tier表・保存したクロスヘア・感度コンバーターの設定・ストア履歴・通知履歴</li>
               <li>Discord Webhook / BOT の設定</li>
               <li>登録したすべてのRiotアカウントのログイン情報</li>
               <li>すべての設定</li>

@@ -623,6 +623,17 @@ function registerIpc(): void {
     core.repos.meta.set('tierlist', JSON.stringify(data))
     return true
   })
+  handle('sensitivity:load', () => {
+    try {
+      return JSON.parse(core.repos.meta.get('sensitivity') ?? 'null')
+    } catch {
+      return null
+    }
+  })
+  handle('sensitivity:save', ({ data }) => {
+    core.repos.meta.set('sensitivity', JSON.stringify(data))
+    return true
+  })
   handle('crosshair:load', () => {
     try {
       const v = JSON.parse(core.repos.meta.get('crosshairs') ?? 'null')

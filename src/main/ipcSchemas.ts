@@ -25,6 +25,19 @@ export const IpcSchemas = {
   'app:openExternal': z.object({ url: z.string().url().max(500) }),
   'app:openLogs': z.undefined(),
   'app:wipeAll': z.object({ confirm: z.string().max(20) }),
+  'sensitivity:load': z.undefined(),
+  'sensitivity:save': z.object({
+    data: z.object({
+      from: z.string().max(64),
+      to: z.string().max(64),
+      sens: z.string().max(20),
+      dpiFrom: z.string().max(20),
+      dpiTo: z.string().max(20),
+      customGames: z
+        .array(z.object({ id: z.string().max(64), name: z.string().max(60), yaw: z.number().positive().finite(), decimals: z.number().int().min(0).max(6), custom: z.boolean().optional() }))
+        .max(100)
+    })
+  }),
   'crosshair:load': z.undefined(),
   'crosshair:save': z.object({
     list: z.array(z.object({ id: z.string().max(64), name: z.string().max(60), code: z.string().max(600).regex(/^0[a-zA-Z0-9;.]*$/), createdAt: z.string().max(40) })).max(200)

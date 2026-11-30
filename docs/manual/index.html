@@ -204,6 +204,8 @@ footer p { margin: 0.3rem 0; max-width: 60em; }
         <li><a href="#riot">自分のストアを取得する</a></li>
         <li><a href="#notify">通知の受け取り方を選ぶ</a></li>
         <li><a href="#tier">スキンTier表を作る</a></li>
+        <li><a href="#crosshair">クロスヘアを作る</a></li>
+        <li><a href="#sensitivity">感度を変換する</a></li>
         <li><a href="#daily">毎日の使い方</a></li>
         <li><a href="#bundle">バンドル・ナイトマーケット</a></li>
         <li><a href="#wipe">データの消去</a></li>
@@ -467,6 +469,49 @@ footer p { margin: 0.3rem 0; max-width: 60em; }
       <div class="callout"><p>Xでのシェアは、Xの仕様で画像を自動では添付できません。アプリがコピーした画像を、投稿欄で<strong>貼り付け（Ctrl+V）</strong>してください。</p></div>
     </section>
 
+    <section class="chapter" id="crosshair">
+      <header><span class="chapter-no">＋</span><h2>クロスヘアを作る（クロスヘアジェネレーター）</h2></header>
+      <p>左メニューの <span class="ui">クロスヘア</span> で、VALORANTのクロスヘアを作ったり、他の人のクロスヘアを取り込んだりできます。作ったクロスヘアは<strong>コード</strong>にしてゲームにそのまま読み込めます。</p>
+      <ol class="steps">
+        <li><p>右側の <span class="ui">一般</span>・<span class="ui">プライマリ</span>・<span class="ui">ADS</span>・<span class="ui">スナイパー</span> のタブで、色・アウトライン・センタードット・内側／外側のラインなどを調整します。項目はゲーム内のクロスヘア設定と同じです（ADSとスナイパーは <span class="ui">一般</span> の <span class="ui">詳細設定</span> をオンにすると編集できます）。</p></li>
+        <li><p>左のプレビューにすぐ反映されます。背景（壁・空・暗所・グレー）を切り替えて見やすさを確認できます。<span class="ui">射撃・移動エラーを再現</span> のスライダーで、撃ったり動いたりしたときにラインが広がる様子も確認できます。</p></li>
+        <li><p>できたら <span class="ui">クロスヘアコード</span> の <span class="ui">コピー</span> を押します。</p></li>
+        <li><p>VALORANTで <span class="ui">設定</span> → <span class="ui">クロスヘア</span> → <span class="ui">プロファイルをインポート</span> を開き、貼り付け（Ctrl+V）てインポートします。</p></li>
+      </ol>
+      <figure>
+        <img src="img/20-crosshair.png" alt="クロスヘアジェネレーターの画面。左にプレビューとクロスヘアコード、右に色やラインの設定がある" width="1440" height="900" loading="lazy">
+      </figure>
+      <h3>人のクロスヘアを取り込む・保存する</h3>
+      <ul>
+        <li><strong>取り込む</strong>：プロ選手や友達のクロスヘアコード（<code>0;P;c;5;...</code> のような文字）を <span class="ui">コードを読み込む</span> 欄に貼り付けて <span class="ui">読み込む</span>。コードをコピーした状態なら <span class="ui">クリップボードから貼り付けて読み込む</span> を押すだけでもOKです。</li>
+        <li><strong>保存する</strong>：名前を付けて <span class="ui">保存</span> すると、下の一覧に残ります。一覧をクリックすると読み込み直せます。</li>
+        <li><span class="ui">ランダム</span> で適当なクロスヘアを作ったり、<span class="ui">初期値に戻す</span> でゲームの初期設定に戻したりもできます。</li>
+      </ul>
+      <div class="callout"><p>プレビューは1080pを基準にした目安です。実際の見え方は、画面の解像度や背景によって少し変わります。</p></div>
+    </section>
+
+    <section class="chapter" id="sensitivity">
+      <header><span class="chapter-no">＋</span><h2>他のゲームと感度をそろえる（感度コンバーター）</h2></header>
+      <p>左メニューの <span class="ui">感度コンバーター</span> で、VALORANTの感度を他のゲームの感度に変換できます（逆も可）。マウスを動かして<strong>1回転（360°）するのに必要な距離</strong>が同じになるように計算するので、どのゲームでも同じ感覚で振り向けます。</p>
+      <ol class="steps">
+        <li><p><span class="ui">変換元のゲーム</span> を選び、いまの <span class="ui">ゲーム内感度</span> と、マウスの <span class="ui">DPI</span> を入れます（DPIが分からなければ 800 のままで大丈夫です）。</p></li>
+        <li><p><span class="ui">変換先のゲーム</span> を選ぶと、そのゲームで使う感度が大きく表示されます。<span class="ui">コピー</span> で値をコピーできます。<span class="ui">⇄</span> で変換元と変換先を入れ替えられます。</p></li>
+        <li><p>下の一覧には、<strong>登録されているすべてのゲーム</strong>での同じ感度がまとめて表示されます。</p></li>
+      </ol>
+      <figure>
+        <img src="img/21-sensitivity.png" alt="感度コンバーターの画面。VALORANT 0.4 をCS2に変換した結果 1.273 と、cm/360°、すべてのゲームでの同じ感度の一覧が表示されている" width="1440" height="900" loading="lazy">
+      </figure>
+      <p class="sub">結果の横には、<strong>cm/360°</strong>（1回転に必要なマウスの移動距離）と <strong>eDPI</strong>（感度×DPI）も表示されます。</p>
+      <h3>一覧にないゲームを追加する</h3>
+      <p>一覧にないゲームも、<span class="ui">一覧にないゲームを追加</span> から登録できます。次のどれか1つが分かれば登録できます。</p>
+      <ul>
+        <li><strong>同じ感覚になる感度から</strong>：「そのゲームの感度◯◯ が、VALORANTの感度△△ と同じ」と分かっている場合。</li>
+        <li><strong>1回転の距離を測って</strong>：そのゲームで目印に照準を合わせ、定規の上でマウスを動かして、ちょうど1回転した距離（cm）を測って入れます。何回転かして割ると正確になります。</li>
+        <li><strong>係数（yaw）を直接</strong>：そのゲームの係数が分かっている場合（Source系なら 0.022 など）。</li>
+      </ul>
+      <div class="callout"><p>視野角（FOV）や画面比の違いで、同じ距離でも少し感覚が違って感じることがあります。スコープ・ADS中の感度は各ゲームの別設定なので、ここでは通常の感度だけを変換します。</p></div>
+    </section>
+
     <!-- 06 -->
     <section class="chapter" id="daily">
       <header><span class="chapter-no">06</span><h2>毎日の使い方</h2></header>
@@ -526,7 +571,7 @@ footer p { margin: 0.3rem 0; max-width: 60em; }
       <p>PCを手放すときなどに、アプリのデータを完全に消せます。<span class="ui">設定</span> → <span class="ui">診断・ログ</span> のいちばん下の <span class="ui">データを消去…</span> から行います。</p>
       <ol class="steps">
         <li><p><span class="ui">データを消去…</span> を押すと、確認画面が開きます。</p></li>
-        <li><p>消えるものの一覧（ウィッシュリスト・Tier表・履歴・Discord設定・すべてのRiotログイン情報・設定）を確認します。</p></li>
+        <li><p>消えるものの一覧（ウィッシュリスト・Tier表・保存したクロスヘア・感度コンバーターの設定・履歴・Discord設定・すべてのRiotログイン情報・設定）を確認します。</p></li>
         <li><p>間違い防止のため、<strong>半角大文字で <code>DELETE</code> と入力</strong>してから <span class="ui">完全に消去してアプリを再起動</span> を押します。</p></li>
       </ol>
       <figure class="narrow">

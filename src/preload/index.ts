@@ -36,6 +36,10 @@ const api = {
     clear: () => invoke('bot:clear'),
     test: () => invoke('bot:test')
   },
+  sensitivity: {
+    load: () => invoke('sensitivity:load'),
+    save: (data: unknown) => invoke('sensitivity:save', { data })
+  },
   crosshair: {
     load: () => invoke('crosshair:load'),
     save: (list: unknown) => invoke('crosshair:save', { list })

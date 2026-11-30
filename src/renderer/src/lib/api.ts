@@ -114,6 +114,7 @@ interface VswApi {
     clear(): Promise<boolean>
     test(): Promise<{ ok: boolean; message: string }>
   }
+  sensitivity: { load(): Promise<unknown>; save(data: unknown): Promise<boolean> }
   crosshair: { load(): Promise<unknown[]>; save(list: unknown[]): Promise<boolean> }
   clipboard: { writeText(text: string): Promise<boolean>; readText(): Promise<string> }
   tier: {

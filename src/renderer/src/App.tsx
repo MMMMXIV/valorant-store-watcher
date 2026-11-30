@@ -1,16 +1,17 @@
 import { useState } from 'react'
 import { DataProvider, useData } from './lib/store'
-import { IconCatalog, IconCrosshair, IconDashboard, IconHeart, IconHistory, IconLogo, IconSettings, IconTier } from './components/Icons'
+import { IconCatalog, IconCrosshair, IconDashboard, IconMouse, IconHeart, IconHistory, IconLogo, IconSettings, IconTier } from './components/Icons'
 import { Dashboard } from './pages/Dashboard'
 import { Catalog } from './pages/Catalog'
 import { Wishlist } from './pages/Wishlist'
 import { TierList } from './pages/TierList'
 import { CrosshairPage } from './pages/Crosshair'
+import { SensitivityPage } from './pages/Sensitivity'
 import { History } from './pages/History'
 import { SettingsPage } from './pages/Settings'
 import { fmtDateTime, fmtRelative } from './lib/format'
 
-export type Page = 'dashboard' | 'catalog' | 'wishlist' | 'tier' | 'crosshair' | 'history' | 'settings'
+export type Page = 'dashboard' | 'catalog' | 'wishlist' | 'tier' | 'crosshair' | 'sensitivity' | 'history' | 'settings'
 
 const NAV: Array<{ id: Page; label: string; sub: string; icon: typeof IconDashboard }> = [
   { id: 'dashboard', label: 'ダッシュボード', sub: 'DASHBOARD', icon: IconDashboard },
@@ -18,6 +19,7 @@ const NAV: Array<{ id: Page; label: string; sub: string; icon: typeof IconDashbo
   { id: 'wishlist', label: 'ウィッシュリスト', sub: 'WISHLIST', icon: IconHeart },
   { id: 'tier', label: 'Tier表メーカー', sub: 'TIER LIST', icon: IconTier },
   { id: 'crosshair', label: 'クロスヘア', sub: 'CROSSHAIR', icon: IconCrosshair },
+  { id: 'sensitivity', label: '感度コンバーター', sub: 'SENSITIVITY', icon: IconMouse },
   { id: 'history', label: '履歴', sub: 'HISTORY', icon: IconHistory },
   { id: 'settings', label: '設定', sub: 'SETTINGS', icon: IconSettings }
 ]
@@ -84,6 +86,8 @@ function Shell() {
               <Wishlist go={setPage} />
             ) : page === 'crosshair' ? (
               <CrosshairPage />
+            ) : page === 'sensitivity' ? (
+              <SensitivityPage />
             ) : page === 'history' ? (
               <History />
             ) : (
