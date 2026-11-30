@@ -25,6 +25,12 @@ export const IpcSchemas = {
   'app:openExternal': z.object({ url: z.string().url().max(500) }),
   'app:openLogs': z.undefined(),
   'app:wipeAll': z.object({ confirm: z.string().max(20) }),
+  'crosshair:load': z.undefined(),
+  'crosshair:save': z.object({
+    list: z.array(z.object({ id: z.string().max(64), name: z.string().max(60), code: z.string().max(600).regex(/^0[a-zA-Z0-9;.]*$/), createdAt: z.string().max(40) })).max(200)
+  }),
+  'clipboard:writeText': z.object({ text: z.string().max(2000) }),
+  'clipboard:readText': z.undefined(),
   'tier:load': z.undefined(),
   'tier:save': z.object({ data: z.unknown() }),
   'tier:export': z.object({

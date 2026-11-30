@@ -36,6 +36,14 @@ const api = {
     clear: () => invoke('bot:clear'),
     test: () => invoke('bot:test')
   },
+  crosshair: {
+    load: () => invoke('crosshair:load'),
+    save: (list: unknown) => invoke('crosshair:save', { list })
+  },
+  clipboard: {
+    writeText: (text: string) => invoke('clipboard:writeText', { text }),
+    readText: () => invoke('clipboard:readText')
+  },
   tier: {
     load: () => invoke('tier:load'),
     save: (data: unknown) => invoke('tier:save', { data }),

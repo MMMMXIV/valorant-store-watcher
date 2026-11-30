@@ -623,6 +623,24 @@ function registerIpc(): void {
     core.repos.meta.set('tierlist', JSON.stringify(data))
     return true
   })
+  handle('crosshair:load', () => {
+    try {
+      const v = JSON.parse(core.repos.meta.get('crosshairs') ?? 'null')
+      return Array.isArray(v) ? v : []
+    } catch {
+      return []
+    }
+  })
+  handle('crosshair:save', ({ list }) => {
+    if (!Array.isArray(list)) throw new Error('invalid crosshair list')
+    core.repos.meta.set('crosshairs', JSON.stringify(list.slice(0, 200)))
+    return true
+  })
+  handle('clipboard:writeText', ({ text }) => {
+    clipboard.writeText(String(text ?? '').slice(0, 2000))
+    return true
+  })
+  handle('clipboard:readText', () => clipboard.readText().slice(0, 2000))
   handle('tier:export', async ({ spec, action }) => {
     const png = await renderTierImage(spec as TierSpec)
     const name = `valorant-tier-${new Date().toISOString().slice(0, 10)}.png`
